@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Details{% endblock %}
+
+{% block content %}
+
+<div class="book-detail-card">
+
+    <h2>📖 Book Details</h2>
+
+    <div class="detail-row">
+        <span>Title</span>
+        <strong>{{ book.title }}</strong>
+    </div>
+
+    <div class="detail-row">
+        <span>Author</span>
+        <strong>{{ book.author }}</strong>
+    </div>
+
+    <div class="detail-row">
+        <span>ISBN</span>
+        <strong>{{ book.ISBN }}</strong>
+    </div>
+
+    <div class="detail-row">
+        <span>Genre</span>
+        <strong>{{ book.genre }}</strong>
+    </div>
+
+    <div class="detail-row">
+        <span>Published Year</span>
+        <strong>{{ book.published_year }}</strong>
+    </div>
+
+    <div class="detail-row">
+        <span>Number of Copies</span>
+        <strong>{{ book.number_of_copies }}</strong>
+    </div>
+
+    <div class="detail-row">
+        <span>Availability</span>
+        <strong>
+            {% if book.availability_status %}
+                Available
+            {% else %}
+                Not Available
+            {% endif %}
+        </strong>
+    </div>
+
+    <div class="detail-row">
+        <span>Description</span>
+        <strong>{{ book.description }}</strong>
+    </div>
+
+    <div class="detail-row">
+        <span>Created At</span>
+        <strong>{{ book.created_at }}</strong>
+    </div>
+
+    <div class="detail-row">
+        <span>Updated At</span>
+        <strong>{{ book.updated_at }}</strong>
+    </div>
+
+    <div class="detail-buttons">
+        <a href="{% url 'book_list' %}">Back</a>
+        <a href="{% url 'edit_book' book.id %}">Edit Book</a>
+        <a href="{% url 'delete_book' book.id %}">Delete Book</a>
+    </div>
+
+</div>
+
+{% endblock %}
